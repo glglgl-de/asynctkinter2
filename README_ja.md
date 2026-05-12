@@ -107,13 +107,12 @@ if __name__ == "__main__":
 
 ## `asynctkinter` との違い
 
-現在の[asynctkinter](https://github.com/asyncgui/asynctkinter)は
+[asynctkinter](https://github.com/asyncgui/asynctkinter)は
 
 - メインループは `tkinter` が元々持っている `mainloop()` ではなく独自の物を用い
 - タイマー機能に関しても `tkinter` が元々持っている `after()` ではなく独自の物を用いています。
 
 対して `asynctkinter2` では独自の物を用いないようにしています。
-そのおかげで `asyncio` や `trio` といった他のasyncライブラリと共存しやくなっています。
 
 ## `asyncio` との共存
 
@@ -132,6 +131,8 @@ async def this_does_not_work():
 async def this_works():
     await asyncio.sleep(1)
     task = asynctkinter2.start(...)
+    e = asynctkinter2.Event()
+    e.fire()
 
 asyncio.create_task(this_works())
 ```
@@ -141,6 +142,8 @@ asyncio.create_task(this_works())
 ```python
 async def this_also_works():
     task = asyncio.create_task(...)
+    e = asyncio.Event()
+    e.set()
     await asynctkinter2.sleep(widget, 1000)
 
 asynctkinter2.start(this_also_works())
